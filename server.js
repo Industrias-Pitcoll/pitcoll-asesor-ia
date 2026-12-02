@@ -11,6 +11,11 @@ const MODEL = 'gemini-3.5-flash-lite';
 const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${KEY}`;
 const STORE = path.join(__dirname, 'chats.json');
 
+// Archivo persistente en un repo privado de GitHub (Render Free tiene filesystem efimero).
+const GH_TOKEN = process.env.GITHUB_TOKEN || '';
+const GH_API = 'https://api.github.com/repos/Leo457-pro/pitcoll-chats/contents/chats.json';
+const GH_HEADERS = { 'Authorization': 'Bearer ' + GH_TOKEN, 'Content-Type': 'application/json', 'User-Agent': 'pitcoll-asesor-ia' };
+
 let MAQUINAS = [];
 try { MAQUINAS = JSON.parse(fs.readFileSync(path.join(__dirname, 'maquinas-contexto.json'), 'utf8')); }
 catch (e) { console.error('No se pudo cargar maquinas-contexto.json'); }
@@ -21,6 +26,35 @@ try { CHATS = JSON.parse(fs.readFileSync(STORE, 'utf8')); }
 catch (e) { CHATS = {}; }
 function guardar() {
   try { fs.writeFileSync(STORE, JSON.stringify(CHATS)); } catch (e) { console.error('Error guardando chats', e.message); }
+  if (GH_TOKEN) { clearTimeout(timerSync); timerSync = setTimeout(sincronizar, 1500); }
+}
+
+async function cargarRemoto() {
+  if (!GH_TOKEN) return;
+  try {
+    const r = await fetch(GH_API, { headers: GH_HEADERS });
+    if (r.ok) {
+      const j = await r.json();
+      const data = JSON.parse(Buffer.from(j.content, 'base64').toString('utf8'));
+      if (data && typeof data === 'object') { CHATS = data; console.log('Chats remotos cargados: ' + Object.keys(CHATS).length); }
+    }
+  } catch (e) { console.error('Error cargando chats remotos:', e.message); }
+}
+
+let timerSync = null;
+let sincronizando = false;
+async function sincronizar() {
+  if (!GH_TOKEN || sincronizando) return;
+  sincronizando = true;
+  try {
+    const r = await fetch(GH_API, { headers: GH_HEADERS });
+    const sha = r.ok ? (await r.json()).sha : null;
+    const payload = { message: 'archivar chats ' + new Date().toISOString(), content: Buffer.from(JSON.stringify(CHATS)).toString('base64') };
+    if (sha) payload.sha = sha;
+    const w = await fetch(GH_API, { method: 'PUT', headers: GH_HEADERS, body: JSON.stringify(payload) });
+    if (!w.ok) console.error('Error archivando chats:', w.status);
+  } catch (e) { console.error('Error archivando chats:', e.message); }
+  sincronizando = false;
 }
 
 const CATALOGO = 'https://industrias-pitcoll.github.io/';
@@ -135,4 +169,7 @@ const server = http.createServer(async (req, res) => {
   res.writeHead(404); res.end('Not found');
 });
 
-server.listen(PORT, () => console.log('PITCOLL Asesor IA (con memoria) puerto '+PORT+' maquinas='+MAQUINAS.length+' sesiones='+Object.keys(CHATS).length));
+(async () => {
+  await cargarRemoto();
+  server.listen(PORT, () => console.log('PITCOLL Asesor IA (con memoria) puerto '+PORT+' maquinas='+MAQUINAS.length+' sesiones='+Object.keys(CHATS).length));
+})();

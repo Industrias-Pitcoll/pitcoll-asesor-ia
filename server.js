@@ -8,7 +8,7 @@ const crypto = require('crypto');
 const PORT = process.env.PORT || 3000;
 const KEY = process.env.GEMINI_API_KEY || '';
 const MODEL = 'gemini-3.5-flash-lite';
-const URL = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${KEY}`;
+const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${KEY}`;
 const STORE = path.join(__dirname, 'chats.json');
 
 let MAQUINAS = [];
@@ -79,7 +79,7 @@ const server = http.createServer(async (req, res) => {
 
   // Obtener historial de una sesion
   if (req.method === 'GET' && req.url.startsWith('/history?')) {
-    const id = new URL(req.url, 'http://x').searchParams.get('id') || '';
+    const id = (req.url.split('?')[1] || '').split('&').find(p => p.startsWith('id='))?.slice(3) || '';
     const c = CHATS[id];
     return json(res, 200, c || { messages:[] });
   }
@@ -114,7 +114,7 @@ const server = http.createServer(async (req, res) => {
         contents,
         generationConfig:{ temperature:0.4, maxOutputTokens:500 }
       };
-      const r = await fetch(URL, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) });
+      const r = await fetch(API_URL, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) });
       const j = await r.json();
       const texto = j.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('') ||
                     j.error?.message || 'No pude responder en este momento. Intente de nuevo.';

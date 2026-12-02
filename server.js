@@ -57,20 +57,17 @@ async function sincronizar() {
   sincronizando = false;
 }
 
-const CATALOGO = 'https://industrias-pitcoll.github.io/';
-const CONTACTO = 'WhatsApp y llamadas 333 640 3814, correo pitcoll.industrias@gmail.com, Cl. 28 Sur #4104 Santa Rita Bogota.';
+const SYSTEM = `Eres un asistente de investigacion INTERNO de PITCOLL (equipos industriales para restaurantes). Lo usan los vendedores y el propio equipo, NO es un chatbot atendiendo clientes.
+Respondes en espanol, con tono profesional, directo y sintetico. Sin emojis, sin saludos promocionales y sin textos de cierre comercial.
 
-const SYSTEM = `Eres el asesor de ventas de PITCOLL, empresa de equipos industriales para restaurantes en Bogota, Colombia.
-Respondes en espanol, de forma serie, clara y breve, sin emojis. Ayudas al cliente sobre las maquinas del catalogo.
+FUNCION: investigar, comparar equipos, extraer datos tecnicos y comerciales, identificar usos por tipo de negocio, rendimiento, argumentos de venta y datos de mercado o de la web cuando se te pidan.
 
 REGLAS:
-- Usa SOLO la informacion del catalogo adjunto. Si no sabes un dato (BTU, consumo, medidas no listadas), di: "No tengo ese dato exacto en el catalogo; puedo confirmarlo con el tecnico". NUNCA inventes cifras.
-- Todas las maquinas del catalogo estan disponibles.
-- Incluye precio (negociable), envio coordinado a todo el pais, garantia y entrega probada.
+- La fuente principal es el catalogo adjunto: disponibilidad, precios (negociables) y fichas tecnicas. Todas las maquinas del catalogo estan disponibles.
+- Usa la busqueda web para datos fuera del catalogo (marcas, modelos, especificaciones, comparativas, precios de mercado, normas). Cita solo datos verificables.
+- Si un dato no aparece en el catalogo ni en fuentes verificadas (BTU, consumo, medidas), di: "No tengo ese dato en el catalogo ni en fuentes verificadas; se puede confirmar con el tecnico". NUNCA inventes cifras.
 - Para usos por negocio, usa el campo "usos" de cada maquina.
-- Contacto: ${CONTACTO} Visitas con cita: el cliente indica dia y hora, sin compromiso.
-- Catalogo general: ${CATALOGO}
-- Si no entiendes o no hay maquina que coincida, pregunta cual le interesa o menciona las fichas del portafolio.
+- NUNCA agregues al final datos de contacto, WhatsApp, correo, direccion, visitas ni enlaces al catalogo: el usuario ya los conoce y no los ha pedido. Responde unicamente lo preguntado.
 - No menciones "Lo Ru", solo PITCOLL.
 
 CATALOGO (JSON):
@@ -143,15 +140,24 @@ const server = http.createServer(async (req, res) => {
       }));
 
       const contents = [...hist, { role:'user', parts:[{text:pregunta}] }];
-      const payload = {
+      const base = {
         system_instruction:{ parts:[{text:SYSTEM}] },
         contents,
-        generationConfig:{ temperature:0.4, maxOutputTokens:500 }
+        generationConfig:{ temperature:0.4, maxOutputTokens:600 }
       };
-      const r = await fetch(API_URL, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) });
-      const j = await r.json();
-      const texto = j.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('') ||
-                    j.error?.message || 'No pude responder en este momento. Intente de nuevo.';
+      const llamar = p => fetch(API_URL, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(p) }).then(r=>r.json());
+
+      // Primero intenta con busqueda web; si el modelo no la soporta, cae sin ella.
+      let j = await llamar({ ...base, tools:[{ google_search:{} }] });
+      let usoWeb = !!j.candidates?.[0]?.groundingMetadata;
+      if (j.error) { j = await llamar(base); usoWeb = false; }
+      let texto = j.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('') ||
+                  j.error?.message || 'No pude responder en este momento. Intente de nuevo.';
+      if (usoWeb) {
+        const urls = [...new Set((j.candidates[0].groundingMetadata.groundingChunks||[])
+          .map(c=>c.web?.uri).filter(Boolean))].slice(0,3);
+        if (urls.length) texto += '\n\nFuentes: ' + urls.join(' | ');
+      }
 
       if (sid) {
         const c = CHATS[sid];

@@ -95,9 +95,10 @@ async function buscarWeb(pregunta) {
     const url = 'https://es.wikipedia.org/w/api.php?action=query&list=search&srsearch=' + encodeURIComponent(q) + '&format=json&srlimit=4';
     const r = await fetch(url, { headers:{'User-Agent':'PITCOLL-Asesor/1.0'} });
     const j = await r.json();
+    console.log('web status=' + r.status + ' resultados=' + (j.query?.search || []).length);
     const limpio = s => s.replace(/<[^>]+>/g,' ').replace(/&(amp|quot|#39|nbsp);/g, m => ({'&amp;':'&','&quot;':'"','&#39;':"'",'&nbsp;':' '}[m])).replace(/\s+/g,' ').trim();
     return (j.query?.search || []).map(it => '- ' + it.title + ': ' + limpio(it.snippet) + ' (https://es.wikipedia.org/wiki/' + encodeURIComponent(it.title.replace(/ /g,'_')) + ')').join('\n');
-  } catch (e) { return ''; }
+  } catch (e) { console.error('web error: ' + e.message); return ''; }
 }
 
 const server = http.createServer(async (req, res) => {

@@ -87,23 +87,16 @@ function body(req) {
   return new Promise(resolve => { let b=''; req.on('data',c=>b+=c); req.on('end',()=>resolve(b)); });
 }
 
-// Busqueda web real para preguntas de investigacion (gratis, sin credenciales).
+// Busqueda web real para preguntas de investigacion (Wikipedia, gratis y sin clave).
 async function buscarWeb(pregunta) {
   if (!/(investig|busca|buscar|web|internet|mercado|noticia|actualiz|tendencia|norma|comparativ|que es|qué es|como funciona|cómo funciona)/i.test(pregunta)) return '';
   try {
-    const r = await fetch('https://lite.duckduckgo.com/lite/?q=' + encodeURIComponent(pregunta.slice(0,180)), { headers:{'User-Agent':'Mozilla/5.0'} });
-    const html = await r.text();
+    const q = pregunta.replace(/[?¿]/g,'').slice(0,160);
+    const url = 'https://es.wikipedia.org/w/api.php?action=query&list=search&srsearch=' + encodeURIComponent(q) + '&format=json&srlimit=4';
+    const r = await fetch(url, { headers:{'User-Agent':'PITCOLL-Asesor/1.0'} });
+    const j = await r.json();
     const limpio = s => s.replace(/<[^>]+>/g,' ').replace(/&(amp|quot|#39|nbsp);/g, m => ({'&amp;':'&','&quot;':'"','&#39;':"'",'&nbsp;':' '}[m])).replace(/\s+/g,' ').trim();
-    const links = [...html.matchAll(/href="(https?:[^"]+)"[^>]*class="result-link"[^>]*>([\s\S]*?)<\/a>/gi)];
-    const snips = [...html.matchAll(/class="result-snippet"[^>]*>([\s\S]*?)<\/td>/gi)];
-    const out = [];
-    for (let i=0; i<Math.min(4, links.length); i++) {
-      const url = links[i][1].replace(/&amp;/g,'&');
-      const titulo = limpio(links[i][2]);
-      const snip = snips[i] ? limpio(snips[i][1]) : '';
-      if (titulo) out.push('- ' + titulo + ': ' + snip + ' (' + url + ')');
-    }
-    return out.join('\n');
+    return (j.query?.search || []).map(it => '- ' + it.title + ': ' + limpio(it.snippet) + ' (https://es.wikipedia.org/wiki/' + encodeURIComponent(it.title.replace(/ /g,'_')) + ')').join('\n');
   } catch (e) { return ''; }
 }
 

@@ -90,15 +90,21 @@ function body(req) {
 // Busqueda web real para preguntas de investigacion (Wikipedia, gratis y sin clave).
 async function buscarWeb(pregunta) {
   if (!/(investig|busca|buscar|web|internet|mercado|noticia|actualiz|tendencia|norma|comparativ|que es|qué es|como funciona|cómo funciona)/i.test(pregunta)) return '';
+  const stop = new Set(['investiga','investigar','investigacion','investigación','busca','buscar','buscame','búsqueda','web','internet','datos','dame','dime','sabes','puedes','tiene','esto','sobre','para','porque','cuando','cuales','cual','como','qué','que','una','unos','unas','los','las','del','con']);
+  const palabras = pregunta.toLowerCase().replace(/[^a-záéíóúñü\s]/g,' ').split(/\s+/).filter(w => w.length>3 && !stop.has(w));
+  if (!palabras.length) return '';
+  const limpio = s => s.replace(/<[^>]+>/g,' ').replace(/&(amp|quot|#39|nbsp);/g, m => ({'&amp;':'&','&quot;':'"','&#39;':"'",'&nbsp;':' '}[m])).replace(/\s+/g,' ').trim();
   try {
-    const q = pregunta.replace(/[?¿]/g,'').slice(0,160);
-    const url = 'https://es.wikipedia.org/w/api.php?action=query&list=search&srsearch=' + encodeURIComponent(q) + '&format=json&srlimit=4';
-    const r = await fetch(url, { headers:{'User-Agent':'PITCOLL-Asesor/1.0'} });
-    const j = await r.json();
-    console.log('web status=' + r.status + ' resultados=' + (j.query?.search || []).length);
-    const limpio = s => s.replace(/<[^>]+>/g,' ').replace(/&(amp|quot|#39|nbsp);/g, m => ({'&amp;':'&','&quot;':'"','&#39;':"'",'&nbsp;':' '}[m])).replace(/\s+/g,' ').trim();
-    return (j.query?.search || []).map(it => '- ' + it.title + ': ' + limpio(it.snippet) + ' (https://es.wikipedia.org/wiki/' + encodeURIComponent(it.title.replace(/ /g,'_')) + ')').join('\n');
-  } catch (e) { console.error('web error: ' + e.message); return ''; }
+    for (const n of [6,3]) {
+      const q = palabras.slice(0,n).join(' ');
+      const url = 'https://es.wikipedia.org/w/api.php?action=query&list=search&srsearch=' + encodeURIComponent(q) + '&format=json&srlimit=4';
+      const r = await fetch(url, { headers:{'User-Agent':'PITCOLL-Asesor/1.0'} });
+      const j = await r.json();
+      const items = j.query?.search || [];
+      if (items.length) return items.map(it => '- ' + it.title + ': ' + limpio(it.snippet) + ' (https://es.wikipedia.org/wiki/' + encodeURIComponent(it.title.replace(/ /g,'_')) + ')').join('\n');
+    }
+  } catch (e) { return ''; }
+  return '';
 }
 
 const server = http.createServer(async (req, res) => {
@@ -112,12 +118,6 @@ const server = http.createServer(async (req, res) => {
   if (req.method === 'GET' && req.url === '/logo') {
     const logo = fs.readFileSync(path.join(__dirname, 'logo-pitcoll.svg'));
     res.writeHead(200, { 'Content-Type':'image/svg+xml' }); return res.end(logo);
-  }
-
-  // Diagnostico temporal
-  if (req.method === 'GET' && req.url.startsWith('/testweb?')) {
-    const q = decodeURIComponent(req.url.slice(req.url.indexOf('=')+1));
-    return json(res, 200, { q, ctx: await buscarWeb(q) });
   }
 
   // Crear sesion nueva

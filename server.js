@@ -166,7 +166,7 @@ const server = http.createServer(async (req, res) => {
         c.updated = new Date().toISOString();
         guardar();
       }
-      return json(res, 200, { answer:texto, sessionId:sid });
+      return json(res, 200, { answer:texto, sessionId:sid, web:usoWeb });
     } catch (e) {
       return json(res, 500, { error:String(e.message||e) });
     }

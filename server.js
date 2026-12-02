@@ -113,6 +113,12 @@ const server = http.createServer(async (req, res) => {
     res.writeHead(200, { 'Content-Type':'image/svg+xml' }); return res.end(logo);
   }
 
+  // Diagnostico temporal
+  if (req.method === 'GET' && req.url.startsWith('/testweb?')) {
+    const q = decodeURIComponent(req.url.slice(req.url.indexOf('=')+1));
+    return json(res, 200, { q, ctx: await buscarWeb(q) });
+  }
+
   // Crear sesion nueva
   if (req.method === 'POST' && req.url === '/session') {
     const id = crypto.randomBytes(8).toString('hex');

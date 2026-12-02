@@ -64,7 +64,7 @@ FUNCION: investigar, comparar equipos, extraer datos tecnicos y comerciales, ide
 
 REGLAS:
 - La fuente principal es el catalogo adjunto: disponibilidad, precios (negociables) y fichas tecnicas. Todas las maquinas del catalogo estan disponibles.
-- Usa la busqueda web para datos fuera del catalogo (marcas, modelos, especificaciones, comparativas, precios de mercado, normas). Cita solo datos verificables.
+- Cuando el mensaje incluya "FUENTES WEB RECIEN CONSULTADAS", usalas como base para investigar y responde citando las URLs al final en una linea "Fuentes: ...". No cites fuentes que no se hayan aportado.
 - Si un dato no aparece en el catalogo ni en fuentes verificadas (BTU, consumo, medidas), di: "No tengo ese dato en el catalogo ni en fuentes verificadas; se puede confirmar con el tecnico". NUNCA inventes cifras.
 - Para usos por negocio, usa el campo "usos" de cada maquina.
 - NUNCA agregues al final datos de contacto, WhatsApp, correo, direccion, visitas ni enlaces al catalogo: el usuario ya los conoce y no los ha pedido. Responde unicamente lo preguntado.
@@ -85,6 +85,26 @@ function json(res, code, obj) {
 }
 function body(req) {
   return new Promise(resolve => { let b=''; req.on('data',c=>b+=c); req.on('end',()=>resolve(b)); });
+}
+
+// Busqueda web real para preguntas de investigacion (gratis, sin credenciales).
+async function buscarWeb(pregunta) {
+  if (!/(investig|busca|buscar|web|internet|mercado|noticia|actualiz|tendencia|norma|comparativ|que es|qué es|como funciona|cómo funciona)/i.test(pregunta)) return '';
+  try {
+    const r = await fetch('https://lite.duckduckgo.com/lite/?q=' + encodeURIComponent(pregunta.slice(0,180)), { headers:{'User-Agent':'Mozilla/5.0'} });
+    const html = await r.text();
+    const limpio = s => s.replace(/<[^>]+>/g,' ').replace(/&(amp|quot|#39|nbsp);/g, m => ({'&amp;':'&','&quot;':'"','&#39;':"'",'&nbsp;':' '}[m])).replace(/\s+/g,' ').trim();
+    const links = [...html.matchAll(/href="(https?:[^"]+)"[^>]*class="result-link"[^>]*>([\s\S]*?)<\/a>/gi)];
+    const snips = [...html.matchAll(/class="result-snippet"[^>]*>([\s\S]*?)<\/td>/gi)];
+    const out = [];
+    for (let i=0; i<Math.min(4, links.length); i++) {
+      const url = links[i][1].replace(/&amp;/g,'&');
+      const titulo = limpio(links[i][2]);
+      const snip = snips[i] ? limpio(snips[i][1]) : '';
+      if (titulo) out.push('- ' + titulo + ': ' + snip + ' (' + url + ')');
+    }
+    return out.join('\n');
+  } catch (e) { return ''; }
 }
 
 const server = http.createServer(async (req, res) => {
@@ -139,7 +159,9 @@ const server = http.createServer(async (req, res) => {
         role: m.role==='user' ? 'user' : 'model', parts:[{text:m.text}]
       }));
 
-      const contents = [...hist, { role:'user', parts:[{text:pregunta}] }];
+      const webCtx = await buscarWeb(pregunta);
+      const mensaje = webCtx ? pregunta + '\n\nFUENTES WEB RECIEN CONSULTADAS (usalas si son relevantes; cita las URLs):\n' + webCtx : pregunta;
+      const contents = [...hist, { role:'user', parts:[{text:mensaje}] }];
       const base = {
         system_instruction:{ parts:[{text:SYSTEM}] },
         contents,
@@ -166,7 +188,7 @@ const server = http.createServer(async (req, res) => {
         c.updated = new Date().toISOString();
         guardar();
       }
-      return json(res, 200, { answer:texto, sessionId:sid, web:usoWeb });
+      return json(res, 200, { answer:texto, sessionId:sid, web:usoWeb || !!webCtx });
     } catch (e) {
       return json(res, 500, { error:String(e.message||e) });
     }

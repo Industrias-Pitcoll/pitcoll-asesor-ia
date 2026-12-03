@@ -123,6 +123,10 @@ const server = http.createServer(async (req, res) => {
     const logo = fs.readFileSync(path.join(__dirname, 'logo-pitcoll.svg'));
     res.writeHead(200, { 'Content-Type':'image/svg+xml' }); return res.end(logo);
   }
+  if (req.method === 'GET' && req.url === '/logo-icon') {
+    const icon = fs.readFileSync(path.join(__dirname, 'logo-icon.svg'));
+    res.writeHead(200, { 'Content-Type':'image/svg+xml' }); return res.end(icon);
+  }
 
   // Crear sesion nueva
   if (req.method === 'POST' && req.url === '/session') {

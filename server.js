@@ -69,6 +69,7 @@ REGLAS DE VERIFICACION (muy importante):
 - No inventes cifras precisas (BTU, consumo, medidas, precios) presentandolas como verificadas: cualquier cifra que no este en el catalogo va entre [[ ]].
 - Cuando el mensaje incluya "FUENTES WEB RECIEN CONSULTADAS", usalas como base y cita las URLs al final en una linea "Fuentes: ...". No cites fuentes que no se hayan aportado.
 - La fuente principal es el catalogo adjunto: disponibilidad, precios (negociables) y fichas tecnicas. Todas las maquinas del catalogo estan disponibles.
+- Cuando menciones una maquina, NUNCA escribas el REF suelto. Escribe siempre {{nombre exacto|REF PITCOLL-XX}}, por ejemplo {{Bajo meson refrigerado Turbo Air 2 puertas|REF PITCOLL-01}}. Usa el nombre y el REF que aparecen en el catalogo adjunto.
 - Para usos por negocio, usa el campo "usos" de cada maquina.
 - NUNCA agregues al final datos de contacto, WhatsApp, correo, direccion, visitas ni enlaces al catalogo: el usuario ya los conoce y no los ha pedido. Responde unicamente lo preguntado.
 - No menciones "Lo Ru", solo PITCOLL.

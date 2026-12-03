@@ -80,7 +80,7 @@ ${JSON.stringify(MAQUINAS)}
 
 function cors(res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, DELETE, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
 }
 function json(res, code, obj) {
@@ -136,6 +136,33 @@ const server = http.createServer(async (req, res) => {
     return json(res, 200, { sessionId:id });
   }
 
+  // Generar titulo automatico al cerrar una sesion
+  if (req.method === 'POST' && req.url === '/title') {
+    try {
+      const data = JSON.parse(await body(req) || '{}');
+      const sid = (data.sessionId||'').toString();
+      const c = CHATS[sid];
+      if (!c || !c.messages.length) return json(res, 200, { titulo:'' });
+      const texto = c.messages.slice(0,6).map(m=>m.text).join(' | ').slice(0,900);
+      let titulo = '';
+      try {
+        const payload = { contents:[{role:'user',parts:[{text:'Dale un titulo breve (max 7 palabras, sin comillas) a esta conversacion de ventas de maquinas industriales. Responde SOLO el titulo.\n\n'+texto}]}], generationConfig:{temperature:0.2,maxOutputTokens:30} };
+        const j = await fetch(API_URL, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) }).then(r=>r.json());
+        titulo = (j.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('')||'').trim().replace(/^["']|["']$/g,'').replace(/\n/g,' ').slice(0,70);
+      } catch (e) {}
+      if (!titulo) titulo = (c.messages[0].text||'Sesión').slice(0,60);
+      c.titulo = titulo; c.updated = new Date().toISOString(); guardar();
+      return json(res, 200, { titulo });
+    } catch (e) { return json(res, 200, { titulo:'' }); }
+  }
+
+  // Borrar una sesion del historial
+  if ((req.method === 'DELETE' || req.method === 'POST') && req.url.startsWith('/session?') || (req.method === 'POST' && req.url === '/delete')) {
+    const id = req.url === '/delete' ? ((await body(req)).match(/"id"\s*:\s*"([^"]+)"/)||[])[1] || '' : (req.url.split('?')[1]||'').replace(/^id=/,'');
+    if (CHATS[id]) { delete CHATS[id]; guardar(); }
+    return json(res, 200, { ok:true });
+  }
+
   // Obtener historial de una sesion
   if (req.method === 'GET' && req.url.startsWith('/history?')) {
     const id = (req.url.split('?')[1] || '').split('&').find(p => p.startsWith('id='))?.slice(3) || '';
@@ -146,7 +173,7 @@ const server = http.createServer(async (req, res) => {
   // Listar sesiones (para el vendedor)
   if (req.method === 'GET' && req.url === '/sessions') {
     const list = Object.entries(CHATS).map(([id,c])=>({
-      id, created:c.created, updated:c.updated,
+      id, created:c.created, updated:c.updated, titulo:c.titulo||'',
       msgs:c.messages.length,
       ultimo:(c.messages[c.messages.length-1]||{}).text?.slice(0,80) || ''
     })).sort((a,b)=>b.updated.localeCompare(a.updated));

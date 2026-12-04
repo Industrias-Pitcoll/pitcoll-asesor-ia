@@ -136,6 +136,16 @@ const server = http.createServer(async (req, res) => {
     return json(res, 200, { sessionId:id });
   }
 
+  // Fijar la maquina sobre la que trabaja el asesor en esta sesion
+  if (req.method === 'POST' && req.url === '/focus') {
+    try {
+      const data = JSON.parse(await body(req) || '{}');
+      const sid = (data.sessionId||'').toString(), maquina = (data.maquina||'').toString().slice(0,160);
+      if (sid && CHATS[sid]) { CHATS[sid].maquina = maquina; guardar(); }
+      return json(res, 200, { ok:true, maquina });
+    } catch (e) { return json(res, 200, { ok:false }); }
+  }
+
   // Generar titulo automatico al cerrar una sesion
   if (req.method === 'POST' && req.url === '/title') {
     try {
@@ -173,7 +183,7 @@ const server = http.createServer(async (req, res) => {
   // Listar sesiones (para el vendedor)
   if (req.method === 'GET' && req.url === '/sessions') {
     const list = Object.entries(CHATS).map(([id,c])=>({
-      id, created:c.created, updated:c.updated, titulo:c.titulo||'',
+      id, created:c.created, updated:c.updated, titulo:c.titulo||'', maquina:c.maquina||'',
       msgs:c.messages.length,
       ultimo:(c.messages[c.messages.length-1]||{}).text?.slice(0,80) || ''
     })).sort((a,b)=>b.updated.localeCompare(a.updated));
@@ -190,6 +200,10 @@ const server = http.createServer(async (req, res) => {
       if (!KEY) return json(res, 500, { error:'API key no configurada' });
 
       if (sid && !CHATS[sid]) CHATS[sid] = { created:new Date().toISOString(), updated:new Date().toISOString(), messages:[] };
+      const foco = (data.maquina||'').toString().trim();
+      if (foco && sid) { CHATS[sid].maquina = foco.slice(0,160); guardar(); }
+      const maquinaFoco = sid ? (CHATS[sid]?.maquina||'') : foco;
+      const systemActual = maquinaFoco ? SYSTEM + '\n\nMAQUINA EN FOCO: ' + maquinaFoco + '. El vendedor esta consultando SOLO esta maquina: responde unicamente sobre ella, aunque menciones otras maquinas del catalogo solo para comparar brevemente si se te pide. NUNCA desvies la respuesta a otras maquinas.' : SYSTEM;
       const hist = (CHATS[sid]?.messages || []).slice(-16).map(m => ({
         role: m.role==='user' ? 'user' : 'model', parts:[{text:m.text}]
       }));
@@ -198,7 +212,7 @@ const server = http.createServer(async (req, res) => {
       const mensaje = webCtx ? pregunta + '\n\nFUENTES WEB RECIEN CONSULTADAS (usalas si son relevantes; cita las URLs):\n' + webCtx : pregunta;
       const contents = [...hist, { role:'user', parts:[{text:mensaje}] }];
       const base = {
-        system_instruction:{ parts:[{text:SYSTEM}] },
+        system_instruction:{ parts:[{text:systemActual}] },
         contents,
         generationConfig:{ temperature:0.4, maxOutputTokens:600 }
       };

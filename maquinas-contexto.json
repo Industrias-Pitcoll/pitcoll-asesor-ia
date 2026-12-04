@@ -1,1 +1,524 @@
-[{"cat": "Refrigeracion", "nombre": "Bajo meson refrigerado Turbo Air 2 puertas", "ref": "REF PITCOLL-01", "precio": "$4.600.000", "caracteristicas": ["Turbo Air, americana importada", "123 x 90 x 77 cm", "Congelacion o refrigeracion", "Acero inoxidable, manijas triangulares"], "usos": ["Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada y exhibirlos de forma higienica.", "Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales."]}, {"cat": "Mesas", "nombre": "Mesa de trabajo acero inoxidable 120x90x90", "ref": "REF PITCOLL-02", "precio": "$900.000", "caracteristicas": ["Acero inoxidable 304, calibre 18, importada", "120 x 90 x 90 cm", "En cero (como nueva)", "2 entrepaños inferiores"], "usos": ["Superficie de trabajo en acero inoxidable para preparar, armar y cortar alimentos con higiene y durabilidad.", "Cocinas industriales, restaurantes, panaderias, pastelerias, carnicerias y talleres de alimentos."]}, {"cat": "Fritura", "nombre": "Freidora de sobreponer Karol", "ref": "REF PITCOLL-03", "precio": "$1.500.000", "caracteristicas": ["Karol importada, alto rendimiento", "De sobremesa, acero inoxidable, canasta profunda"], "usos": ["Freir alimentos a alta temperatura de forma continua y uniforme, con control de aceite y canastillas.", "Restaurantes de comida rapida, pollerias, cafeterias, bares, pizzerias y cocinas industriales."]}, {"cat": "Mesas", "nombre": "Mesa de trabajo acero inoxidable 122x90x65", "ref": "REF PITCOLL-04", "precio": "$700.000", "caracteristicas": ["Acero inoxidable 304, calibre 18", "122 x 90 x 65 cm", "En cero, borde levantado trasero, entrepaño inferior"], "usos": ["Superficie de trabajo en acero inoxidable para preparar, armar y cortar alimentos con higiene y durabilidad.", "Cocinas industriales, restaurantes, panaderias, pastelerias, carnicerias y talleres de alimentos."]}, {"cat": "Refrigeracion", "nombre": "Nevera exhibidora de vidrio 1 puerta", "ref": "REF PITCOLL-05", "precio": "$1.600.000", "caracteristicas": ["Maquina ecologica, 4 parrillas", "Puerta de vidrio, iluminacion interior", "Hay mas unidades disponibles"], "usos": ["Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada y exhibirlos de forma higienica.", "Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales."]}, {"cat": "Hornos", "nombre": "Horno combinado Lainox ICON", "ref": "REF PITCOLL-06", "precio": "$19.000.000", "caracteristicas": ["Lainox italiano importado", "Perfectas condiciones", "Incluye instalacion y garantia de 6 meses", "Panel digital tactil, ventiladores interiores"], "usos": ["Cocinar, hornear y gratinar con calor controlado (conveccion, vapor o combinado) en produccion continua.", "Panaderias, pastelerias, pizzerias, restaurantes, hoteles y cocinas industriales."]}, {"cat": "Hornos", "nombre": "Horno convector UNOX Lisa", "ref": "REF PITCOLL-07", "precio": "$2.600.000", "caracteristicas": ["Unox Lisa importado", "220 V", "Vidrio frontal, dos mandos manuales"], "usos": ["Cocinar, hornear y gratinar con calor controlado (conveccion, vapor o combinado) en produccion continua.", "Panaderias, pastelerias, pizzerias, restaurantes, hoteles y cocinas industriales."]}, {"cat": "Refrigeracion", "nombre": "Congelador bajo meson Tornado", "ref": "REF PITCOLL-08", "precio": "$4.600.000", "caracteristicas": ["Tornado importado, funcion congelacion", "Acero inoxidable, etiqueta FREEZER, ruedas", "Nota: usuario dice 2 puertas, foto muestra 3 - confirmar"], "usos": ["Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada y exhibirlos de forma higienica.", "Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales."]}, {"cat": "Refrigeracion", "nombre": "Barra de azafates Turbo Air 2 puertas", "ref": "REF PITCOLL-09", "precio": "$4.600.000", "caracteristicas": ["Turbo Air importada", "Azafates totalmente nuevos, 2 parrillas", "Top inclinado con riel de azafates, con garantia"], "usos": ["Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada y exhibirlos de forma higienica.", "Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales."]}, {"cat": "Refrigeracion", "nombre": "Barra bajo meson 1 puerta", "ref": "REF PITCOLL-10", "precio": "$2.800.000", "caracteristicas": ["Congelacion o refrigeracion", "Acero inoxidable, compacto", "Placa parece True - confirmar marca"], "usos": ["Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada y exhibirlos de forma higienica.", "Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales."]}, {"cat": "Refrigeracion", "nombre": "Refrigerador vertical 1 puerta Lassele", "ref": "REF PITCOLL-11", "precio": "$3.700.000", "caracteristicas": ["Lassele / Cl.Talsa, importado", "Refrigeracion o congelacion", "Control digital, parrilla inferior de ventilacion"], "usos": ["Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada y exhibirlos de forma higienica.", "Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales."]}, {"cat": "Refrigeracion", "nombre": "Nevera vertical 2 puertas True", "ref": "REF PITCOLL-12", "precio": "$6.500.000", "caracteristicas": ["True americana importada, totalmente nuevo", "Control digital, 4 parrillas"], "usos": ["Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada y exhibirlos de forma higienica.", "Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales."]}, {"cat": "Panaderia", "nombre": "Tajadora de pan Maquipan", "ref": "REF PITCOLL-13", "precio": "$3.700.000", "caracteristicas": ["Maquipan, perfectas condiciones", "Entrega con cuchillas, las faltantes nuevas", "Rojo y blanco, manivela lateral, base con ruedas"], "usos": ["Cortar y porcionar pan de forma uniforme con cuchillas afiladas para venta al detalle.", "Panaderias, pastelerias, supermercados y tiendas de pan."]}, {"cat": "Coccion", "nombre": "Estufa 4 puestos a gas", "ref": "REF PITCOLL-14", "precio": "$2.000.000", "caracteristicas": ["Americana, alto rendimiento", "Canon de acero inoxidable, quemadores tipo charbroiler"], "usos": ["Cocinar a gas o electricidad en parrillas, planchas y fogones de alto rendimiento para grandes volumenes.", "Restaurantes, parrilladas, fondas, comedores industriales y cocinas profesionales."]}, {"cat": "Refrigeracion", "nombre": "Nevera vertical 1 puerta Parisienne", "ref": "REF PITCOLL-15", "precio": "$3.700.000", "caracteristicas": ["Parisienne (Estan) italiano", "Refrigeracion o congelacion, maquina ecologica", "220 V o 110 V, franja azul, ventilacion frontal"], "usos": ["Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada y exhibirlos de forma higienica.", "Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales."]}, {"cat": "Microondas", "nombre": "Microondas industriales", "ref": "REF PITCOLL-16", "precio": "$890.000", "caracteristicas": ["Alto rendimiento, importados", "En foto unidades Torrey / Pallomaro apiladas"], "usos": ["Calentar, descongelar y cocer rapidamente en cocinas de alto volumen.", "Cocinas industriales, comedores, restaurantes, cafeterias y negocios de comida rapida."]}, {"cat": "Refrigeracion", "nombre": "Nevera exhibidora 3 puertas de vidrio", "ref": "REF PITCOLL-17", "precio": "$6.000.000", "caracteristicas": ["Americana, congelacion o refrigeracion", "4 parrillas por puerta, manijas nuevas", "Marco negro, iluminacion interior"], "usos": ["Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada y exhibirlos de forma higienica.", "Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales."]}, {"cat": "Coccion", "nombre": "Estufa doble 2 fogones empotrados", "ref": "REF PITCOLL-18", "precio": "$4.500.000", "caracteristicas": ["Alto rendimiento, importada", "Incluye valvula, termostato y termopila", "2 pozos empotrados en top de acero"], "usos": ["Cocinar a gas o electricidad en parrillas, planchas y fogones de alto rendimiento para grandes volumenes.", "Restaurantes, parrilladas, fondas, comedores industriales y cocinas profesionales."]}, {"cat": "Refrigeracion", "nombre": "Barra bajo meson 2 puertas Turbo Air", "ref": "REF PITCOLL-19", "precio": "$4.600.000", "caracteristicas": ["Turbo Air importada", "Refrigeracion o congelacion", "Top de acero, manijas triangulares, ruedas"], "usos": ["Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada y exhibirlos de forma higienica.", "Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales."]}, {"cat": "Fritura", "nombre": "Freidora Vulcan americana", "ref": "REF PITCOLL-20", "precio": "$3.500.000", "caracteristicas": ["Vulcan americana", "Entrega con canastillas en perfectas condiciones", "Incluye valvula, termostato y termopila"], "usos": ["Freir alimentos a alta temperatura de forma continua y uniforme, con control de aceite y canastillas.", "Restaurantes de comida rapida, pollerias, cafeterias, bares, pizzerias y cocinas industriales."]}, {"cat": "Fritura", "nombre": "Freidora Frymaster americana 20 L", "ref": "REF PITCOLL-21", "precio": "$2.800.000", "caracteristicas": ["Frymaster americana, alto rendimiento", "Capacidad 20 L, con canastillas", "Incluye valvula, termostato y termopila"], "usos": ["Freir alimentos a alta temperatura de forma continua y uniforme, con control de aceite y canastillas.", "Restaurantes de comida rapida, pollerias, cafeterias, bares, pizzerias y cocinas industriales."]}, {"cat": "Hornos", "nombre": "Horno combi UNOX ChefTop", "ref": "REF PITCOLL-22", "precio": "$34.000.000", "caracteristicas": ["UNOX ChefTop italiano, perfectas condiciones", "Incluye instalacion y garantia de 6 meses", "Panel tactil, dos turbinas"], "usos": ["Cocinar, hornear y gratinar con calor controlado (conveccion, vapor o combinado) en produccion continua.", "Panaderias, pastelerias, pizzerias, restaurantes, hoteles y cocinas industriales."]}, {"cat": "Coccion", "nombre": "Combo base refrigerada Chef con plancha", "ref": "REF PITCOLL-23", "precio": "$10.000.000", "caracteristicas": ["Plancha sobre base refrigerada con 2 cajones", "Perfectas condiciones", "Plancha lisa con 4 valvulas, unidad Everest"], "usos": ["Cocinar a gas o electricidad en parrillas, planchas y fogones de alto rendimiento para grandes volumenes.", "Restaurantes, parrilladas, fondas, comedores industriales y cocinas profesionales."]}, {"cat": "Coccion", "nombre": "Combo base Chef con plancha APW Wyott", "ref": "REF PITCOLL-24", "precio": "$7.500.000", "caracteristicas": ["Plancha APW Wyott Champion sobre base refrigerada Chef", "Incluye azafates completos", "Plancha de acero con 4 valvulas, base 2 cajones"], "usos": ["Cocinar a gas o electricidad en parrillas, planchas y fogones de alto rendimiento para grandes volumenes.", "Restaurantes, parrilladas, fondas, comedores industriales y cocinas profesionales."]}, {"cat": "Refrigeracion", "nombre": "Barra de azafates Turbo Air 2 puertas", "ref": "REF PITCOLL-25", "precio": "$4.700.000", "caracteristicas": ["Turbo Air americana", "Barra refrigerada, tapa deslizante cerrada", "Eficiencia energetica, perfectas condiciones"], "usos": ["Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada y exhibirlos de forma higienica.", "Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales."]}, {"cat": "Coccion", "nombre": "Estufa 6 puestos Pallomaro con horno", "ref": "REF PITCOLL-26", "precio": "$2.900.000", "caracteristicas": ["Pallomaro importada, alto rendimiento", "6 hornillas + horno electrico UNOX en base", "Parrillas de hierro"], "usos": ["Cocinar a gas o electricidad en parrillas, planchas y fogones de alto rendimiento para grandes volumenes.", "Restaurantes, parrilladas, fondas, comedores industriales y cocinas profesionales."]}, {"cat": "Refrigeracion", "nombre": "Barra de azafates 3 puertas", "ref": "REF PITCOLL-27", "precio": "$5.200.000", "caracteristicas": ["Barra refrigerada, tapa deslizante", "Incluye cubetas de acero inoxidable", "3 puertas con manijas hundidas"], "usos": ["Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada y exhibirlos de forma higienica.", "Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales."]}, {"cat": "Hornos", "nombre": "Horno pizzero 3 camaras Morel Forni", "ref": "REF PITCOLL-28", "precio": "$9.000.000", "caracteristicas": ["Horno pizzero de 3 camaras/pisos", "Perfectas condiciones", "Incluye instalacion y garantia", "Controles digitales, sobre ruedas", "Marca a verificar contra placa (transcripcion por voz)"], "usos": ["Cocinar, hornear y gratinar con calor controlado (conveccion, vapor o combinado) en produccion continua.", "Panaderias, pastelerias, pizzerias, restaurantes, hoteles y cocinas industriales."]}, {"cat": "Refrigeracion", "nombre": "Exhibidora de vidrio 1 puerta Imbera", "ref": "REF PITCOLL-29", "precio": "$1.600.000", "caracteristicas": ["Imbera, control digital", "Gris plateada, logo Beyond Cooling, 3-4 parrillas", "Puede haber 2 o 3 unidades"], "usos": ["Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada y exhibirlos de forma higienica.", "Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales."]}, {"cat": "Refrigeracion", "nombre": "Exhibidora de vidrio 1 puerta negra", "ref": "REF PITCOLL-30", "precio": "$1.600.000", "caracteristicas": ["1 puerta de vidrio, marco negro", "Interior blanco iluminado, sobre base con ruedas", "En foto con letrero CARNES"], "usos": ["Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada y exhibirlos de forma higienica.", "Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales."]}, {"cat": "Refrigeracion", "nombre": "Nevera vertical 2 puertas True 1200 L", "ref": "REF PITCOLL-31", "precio": "$6.200.000", "caracteristicas": ["True americana importada", "Mas de 1.200 litros, refrigeracion", "Control digital de temperatura", "6 parrillas de acero totalmente nuevas", "Revisada, con garantia"], "usos": ["Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada y exhibirlos de forma higienica.", "Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales."]}, {"cat": "Coccion", "nombre": "Estufa Imperial 6 fogones con horno", "ref": "REF PITCOLL-32", "precio": "$6.500.000", "caracteristicas": ["Imperial 100% americana, todo contramarcado", "6 fogones de alto rendimiento + horno", "Valvulas totalmente nuevas", "Horno con escaladero, recogedor de grasa y bandeja nueva con manija", "Se entrega full con garantia", "Precio negociable"], "usos": ["Cocinar a gas o electricidad en parrillas, planchas y fogones de alto rendimiento para grandes volumenes.", "Restaurantes, parrilladas, fondas, comedores industriales y cocinas profesionales."]}, {"cat": "Refrigeracion", "nombre": "Bajo meson congelador Turbo Air TUF-28SD 1 puerta", "ref": "REF PITCOLL-33", "precio": "$2.600.000", "caracteristicas": ["Turbo Air, marca americana; placa: compresor coreano, componentes chinos y ensamblaje en China", "Modelo TUF-28SD, 115 V, 60 Hz, 4,4 A, refrigerante R-134a", "70 x 77 x 90 cm (ancho x fondo x alto)", "Congelacion, 1 puerta, tapa plana de acero inoxidable", "Revisado por tecnico con 35 años de experiencia, funcionando perfecto; con marcas normales de uso", "Precio minimo: $2.400.000"], "usos": ["Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada, con tapa plana de acero inoxidable que sirve como superficie de trabajo.", "Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales."]}]
+[
+    {
+        "cat":  "Refrigeracion",
+        "nombre":  "Bajo meson refrigerado Turbo Air 2 puertas",
+        "ref":  "REF PITCOLL-01",
+        "precio":  "$4.600.000",
+        "caracteristicas":  [
+                                "Turbo Air, americana importada",
+                                "123 x 90 x 77 cm",
+                                "Congelacion o refrigeracion",
+                                "Acero inoxidable, manijas triangulares"
+                            ],
+        "usos":  [
+                     "Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada y exhibirlos de forma higienica.",
+                     "Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales."
+                 ]
+    },
+    {
+        "cat":  "Mesas",
+        "nombre":  "Mesa de trabajo acero inoxidable 120x90x90",
+        "ref":  "REF PITCOLL-02",
+        "precio":  "$900.000",
+        "caracteristicas":  [
+                                "Acero inoxidable 304, calibre 18, importada",
+                                "120 x 90 x 90 cm",
+                                "En cero (como nueva)",
+                                "2 entrepaños inferiores"
+                            ],
+        "usos":  [
+                     "Superficie de trabajo en acero inoxidable para preparar, armar y cortar alimentos con higiene y durabilidad.",
+                     "Cocinas industriales, restaurantes, panaderias, pastelerias, carnicerias y talleres de alimentos."
+                 ]
+    },
+    {
+        "cat":  "Fritura",
+        "nombre":  "Freidora de sobreponer Karol",
+        "ref":  "REF PITCOLL-03",
+        "precio":  "$1.500.000",
+        "caracteristicas":  [
+                                "Karol importada, alto rendimiento",
+                                "De sobremesa, acero inoxidable, canasta profunda"
+                            ],
+        "usos":  [
+                     "Freir alimentos a alta temperatura de forma continua y uniforme, con control de aceite y canastillas.",
+                     "Restaurantes de comida rapida, pollerias, cafeterias, bares, pizzerias y cocinas industriales."
+                 ]
+    },
+    {
+        "cat":  "Mesas",
+        "nombre":  "Mesa de trabajo acero inoxidable 122x90x65",
+        "ref":  "REF PITCOLL-04",
+        "precio":  "$700.000",
+        "caracteristicas":  [
+                                "Acero inoxidable 304, calibre 18",
+                                "122 x 90 x 65 cm",
+                                "En cero, borde levantado trasero, entrepaño inferior"
+                            ],
+        "usos":  [
+                     "Superficie de trabajo en acero inoxidable para preparar, armar y cortar alimentos con higiene y durabilidad.",
+                     "Cocinas industriales, restaurantes, panaderias, pastelerias, carnicerias y talleres de alimentos."
+                 ]
+    },
+    {
+        "cat":  "Refrigeracion",
+        "nombre":  "Nevera exhibidora de vidrio 1 puerta",
+        "ref":  "REF PITCOLL-05",
+        "precio":  "$1.600.000",
+        "caracteristicas":  [
+                                "Maquina ecologica, 4 parrillas",
+                                "Puerta de vidrio, iluminacion interior",
+                                "Hay mas unidades disponibles"
+                            ],
+        "usos":  [
+                     "Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada y exhibirlos de forma higienica.",
+                     "Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales."
+                 ]
+    },
+    {
+        "cat":  "Hornos",
+        "nombre":  "Horno combinado Lainox ICON",
+        "ref":  "REF PITCOLL-06",
+        "precio":  "$19.000.000",
+        "caracteristicas":  [
+                                "Lainox italiano importado",
+                                "Perfectas condiciones",
+                                "Incluye instalacion y garantia de 6 meses",
+                                "Panel digital tactil, ventiladores interiores"
+                            ],
+        "usos":  [
+                     "Cocinar, hornear y gratinar con calor controlado (conveccion, vapor o combinado) en produccion continua.",
+                     "Panaderias, pastelerias, pizzerias, restaurantes, hoteles y cocinas industriales."
+                 ]
+    },
+    {
+        "cat":  "Hornos",
+        "nombre":  "Horno convector UNOX Lisa",
+        "ref":  "REF PITCOLL-07",
+        "precio":  "$2.600.000",
+        "caracteristicas":  [
+                                "Unox Lisa importado",
+                                "220 V",
+                                "Vidrio frontal, dos mandos manuales"
+                            ],
+        "usos":  [
+                     "Cocinar, hornear y gratinar con calor controlado (conveccion, vapor o combinado) en produccion continua.",
+                     "Panaderias, pastelerias, pizzerias, restaurantes, hoteles y cocinas industriales."
+                 ]
+    },
+    {
+        "cat":  "Refrigeracion",
+        "nombre":  "Congelador bajo meson Tornado",
+        "ref":  "REF PITCOLL-08",
+        "precio":  "$4.600.000",
+        "caracteristicas":  [
+                                "Tornado importado, funcion congelacion",
+                                "Acero inoxidable, etiqueta FREEZER, ruedas",
+                                "Nota: usuario dice 2 puertas, foto muestra 3 - confirmar"
+                            ],
+        "usos":  [
+                     "Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada y exhibirlos de forma higienica.",
+                     "Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales."
+                 ]
+    },
+    {
+        "cat":  "Refrigeracion",
+        "nombre":  "Barra de azafates Turbo Air 2 puertas",
+        "ref":  "REF PITCOLL-09",
+        "precio":  "$4.600.000",
+        "caracteristicas":  [
+                                "Turbo Air importada",
+                                "Azafates totalmente nuevos, 2 parrillas",
+                                "Top inclinado con riel de azafates, con garantia"
+                            ],
+        "usos":  [
+                     "Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada y exhibirlos de forma higienica.",
+                     "Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales."
+                 ]
+    },
+    {
+        "cat":  "Refrigeracion",
+        "nombre":  "Barra bajo meson 1 puerta",
+        "ref":  "REF PITCOLL-10",
+        "precio":  "$2.800.000",
+        "caracteristicas":  [
+                                "Congelacion o refrigeracion",
+                                "Acero inoxidable, compacto",
+                                "Placa parece True - confirmar marca"
+                            ],
+        "usos":  [
+                     "Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada y exhibirlos de forma higienica.",
+                     "Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales."
+                 ]
+    },
+    {
+        "cat":  "Refrigeracion",
+        "nombre":  "Refrigerador vertical 1 puerta Lassele",
+        "ref":  "REF PITCOLL-11",
+        "precio":  "$3.700.000",
+        "caracteristicas":  [
+                                "Lassele / Cl.Talsa, importado",
+                                "Refrigeracion o congelacion",
+                                "Control digital, parrilla inferior de ventilacion"
+                            ],
+        "usos":  [
+                     "Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada y exhibirlos de forma higienica.",
+                     "Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales."
+                 ]
+    },
+    {
+        "cat":  "Refrigeracion",
+        "nombre":  "Nevera vertical 2 puertas True",
+        "ref":  "REF PITCOLL-12",
+        "precio":  "$6.500.000",
+        "caracteristicas":  [
+                                "True americana importada, totalmente nuevo",
+                                "Control digital, 4 parrillas"
+                            ],
+        "usos":  [
+                     "Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada y exhibirlos de forma higienica.",
+                     "Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales."
+                 ]
+    },
+    {
+        "cat":  "Panaderia",
+        "nombre":  "Tajadora de pan Maquipan",
+        "ref":  "REF PITCOLL-13",
+        "precio":  "$3.700.000",
+        "caracteristicas":  [
+                                "Maquipan, perfectas condiciones",
+                                "Entrega con cuchillas, las faltantes nuevas",
+                                "Rojo y blanco, manivela lateral, base con ruedas"
+                            ],
+        "usos":  [
+                     "Cortar y porcionar pan de forma uniforme con cuchillas afiladas para venta al detalle.",
+                     "Panaderias, pastelerias, supermercados y tiendas de pan."
+                 ]
+    },
+    {
+        "cat":  "Coccion",
+        "nombre":  "Estufa 4 puestos a gas",
+        "ref":  "REF PITCOLL-14",
+        "precio":  "$2.000.000",
+        "caracteristicas":  [
+                                "Americana, alto rendimiento",
+                                "Canon de acero inoxidable, quemadores tipo charbroiler"
+                            ],
+        "usos":  [
+                     "Cocinar a gas o electricidad en parrillas, planchas y fogones de alto rendimiento para grandes volumenes.",
+                     "Restaurantes, parrilladas, fondas, comedores industriales y cocinas profesionales."
+                 ]
+    },
+    {
+        "cat":  "Refrigeracion",
+        "nombre":  "Nevera vertical 1 puerta Parisienne",
+        "ref":  "REF PITCOLL-15",
+        "precio":  "$3.700.000",
+        "caracteristicas":  [
+                                "Parisienne (Estan) italiano",
+                                "Refrigeracion o congelacion, maquina ecologica",
+                                "220 V o 110 V, franja azul, ventilacion frontal"
+                            ],
+        "usos":  [
+                     "Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada y exhibirlos de forma higienica.",
+                     "Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales."
+                 ]
+    },
+    {
+        "cat":  "Microondas",
+        "nombre":  "Microondas industriales",
+        "ref":  "REF PITCOLL-16",
+        "precio":  "$890.000",
+        "caracteristicas":  [
+                                "Alto rendimiento, importados",
+                                "En foto unidades Torrey / Pallomaro apiladas"
+                            ],
+        "usos":  [
+                     "Calentar, descongelar y cocer rapidamente en cocinas de alto volumen.",
+                     "Cocinas industriales, comedores, restaurantes, cafeterias y negocios de comida rapida."
+                 ]
+    },
+    {
+        "cat":  "Refrigeracion",
+        "nombre":  "Nevera exhibidora 3 puertas de vidrio",
+        "ref":  "REF PITCOLL-17",
+        "precio":  "$6.000.000",
+        "caracteristicas":  [
+                                "Americana, congelacion o refrigeracion",
+                                "4 parrillas por puerta, manijas nuevas",
+                                "Marco negro, iluminacion interior"
+                            ],
+        "usos":  [
+                     "Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada y exhibirlos de forma higienica.",
+                     "Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales."
+                 ]
+    },
+    {
+        "cat":  "Coccion",
+        "nombre":  "Estufa doble 2 fogones empotrados",
+        "ref":  "REF PITCOLL-18",
+        "precio":  "$4.500.000",
+        "caracteristicas":  [
+                                "Alto rendimiento, importada",
+                                "Incluye valvula, termostato y termopila",
+                                "2 pozos empotrados en top de acero"
+                            ],
+        "usos":  [
+                     "Cocinar a gas o electricidad en parrillas, planchas y fogones de alto rendimiento para grandes volumenes.",
+                     "Restaurantes, parrilladas, fondas, comedores industriales y cocinas profesionales."
+                 ]
+    },
+    {
+        "cat":  "Refrigeracion",
+        "nombre":  "Barra bajo meson 2 puertas Turbo Air",
+        "ref":  "REF PITCOLL-19",
+        "precio":  "$4.600.000",
+        "caracteristicas":  [
+                                "Turbo Air importada",
+                                "Refrigeracion o congelacion",
+                                "Top de acero, manijas triangulares, ruedas"
+                            ],
+        "usos":  [
+                     "Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada y exhibirlos de forma higienica.",
+                     "Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales."
+                 ]
+    },
+    {
+        "cat":  "Fritura",
+        "nombre":  "Freidora Vulcan americana",
+        "ref":  "REF PITCOLL-20",
+        "precio":  "$3.500.000",
+        "caracteristicas":  [
+                                "Vulcan americana",
+                                "Entrega con canastillas en perfectas condiciones",
+                                "Incluye valvula, termostato y termopila"
+                            ],
+        "usos":  [
+                     "Freir alimentos a alta temperatura de forma continua y uniforme, con control de aceite y canastillas.",
+                     "Restaurantes de comida rapida, pollerias, cafeterias, bares, pizzerias y cocinas industriales."
+                 ]
+    },
+    {
+        "cat":  "Fritura",
+        "nombre":  "Freidora Frymaster americana 20 L",
+        "ref":  "REF PITCOLL-21",
+        "precio":  "$2.800.000",
+        "caracteristicas":  [
+                                "Frymaster americana, alto rendimiento",
+                                "Capacidad 20 L, con canastillas",
+                                "Incluye valvula, termostato y termopila"
+                            ],
+        "usos":  [
+                     "Freir alimentos a alta temperatura de forma continua y uniforme, con control de aceite y canastillas.",
+                     "Restaurantes de comida rapida, pollerias, cafeterias, bares, pizzerias y cocinas industriales."
+                 ]
+    },
+    {
+        "cat":  "Hornos",
+        "nombre":  "Horno combi UNOX ChefTop",
+        "ref":  "REF PITCOLL-22",
+        "precio":  "$34.000.000",
+        "caracteristicas":  [
+                                "UNOX ChefTop italiano, perfectas condiciones",
+                                "Incluye instalacion y garantia de 6 meses",
+                                "Panel tactil, dos turbinas"
+                            ],
+        "usos":  [
+                     "Cocinar, hornear y gratinar con calor controlado (conveccion, vapor o combinado) en produccion continua.",
+                     "Panaderias, pastelerias, pizzerias, restaurantes, hoteles y cocinas industriales."
+                 ]
+    },
+    {
+        "cat":  "Coccion",
+        "nombre":  "Combo base refrigerada Chef con plancha",
+        "ref":  "REF PITCOLL-23",
+        "precio":  "$10.000.000",
+        "caracteristicas":  [
+                                "Plancha sobre base refrigerada con 2 cajones",
+                                "Perfectas condiciones",
+                                "Plancha lisa con 4 valvulas, unidad Everest"
+                            ],
+        "usos":  [
+                     "Cocinar a gas o electricidad en parrillas, planchas y fogones de alto rendimiento para grandes volumenes.",
+                     "Restaurantes, parrilladas, fondas, comedores industriales y cocinas profesionales."
+                 ]
+    },
+    {
+        "cat":  "Coccion",
+        "nombre":  "Combo base Chef con plancha APW Wyott",
+        "ref":  "REF PITCOLL-24",
+        "precio":  "$7.500.000",
+        "caracteristicas":  [
+                                "Plancha APW Wyott Champion sobre base refrigerada Chef",
+                                "Incluye azafates completos",
+                                "Plancha de acero con 4 valvulas, base 2 cajones"
+                            ],
+        "usos":  [
+                     "Cocinar a gas o electricidad en parrillas, planchas y fogones de alto rendimiento para grandes volumenes.",
+                     "Restaurantes, parrilladas, fondas, comedores industriales y cocinas profesionales."
+                 ]
+    },
+    {
+        "cat":  "Refrigeracion",
+        "nombre":  "Barra de azafates Turbo Air 2 puertas",
+        "ref":  "REF PITCOLL-25",
+        "precio":  "$4.700.000",
+        "caracteristicas":  [
+                                "Turbo Air americana",
+                                "Barra refrigerada, tapa deslizante cerrada",
+                                "Eficiencia energetica, perfectas condiciones"
+                            ],
+        "usos":  [
+                     "Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada y exhibirlos de forma higienica.",
+                     "Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales."
+                 ]
+    },
+    {
+        "cat":  "Coccion",
+        "nombre":  "Estufa 6 puestos Pallomaro con horno",
+        "ref":  "REF PITCOLL-26",
+        "precio":  "$2.900.000",
+        "caracteristicas":  [
+                                "Pallomaro importada, alto rendimiento",
+                                "6 hornillas + horno electrico UNOX en base",
+                                "Parrillas de hierro"
+                            ],
+        "usos":  [
+                     "Cocinar a gas o electricidad en parrillas, planchas y fogones de alto rendimiento para grandes volumenes.",
+                     "Restaurantes, parrilladas, fondas, comedores industriales y cocinas profesionales."
+                 ]
+    },
+    {
+        "cat":  "Refrigeracion",
+        "nombre":  "Barra de azafates 3 puertas",
+        "ref":  "REF PITCOLL-27",
+        "precio":  "$5.200.000",
+        "caracteristicas":  [
+                                "Barra refrigerada, tapa deslizante",
+                                "Incluye cubetas de acero inoxidable",
+                                "3 puertas con manijas hundidas"
+                            ],
+        "usos":  [
+                     "Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada y exhibirlos de forma higienica.",
+                     "Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales."
+                 ]
+    },
+    {
+        "cat":  "Hornos",
+        "nombre":  "Horno pizzero 3 camaras Morel Forni",
+        "ref":  "REF PITCOLL-28",
+        "precio":  "$9.000.000",
+        "caracteristicas":  [
+                                "Horno pizzero de 3 camaras/pisos",
+                                "Perfectas condiciones",
+                                "Incluye instalacion y garantia",
+                                "Controles digitales, sobre ruedas",
+                                "Marca a verificar contra placa (transcripcion por voz)"
+                            ],
+        "usos":  [
+                     "Cocinar, hornear y gratinar con calor controlado (conveccion, vapor o combinado) en produccion continua.",
+                     "Panaderias, pastelerias, pizzerias, restaurantes, hoteles y cocinas industriales."
+                 ]
+    },
+    {
+        "cat":  "Refrigeracion",
+        "nombre":  "Exhibidora de vidrio 1 puerta Imbera",
+        "ref":  "REF PITCOLL-29",
+        "precio":  "$1.600.000",
+        "caracteristicas":  [
+                                "Imbera, control digital",
+                                "Gris plateada, logo Beyond Cooling, 3-4 parrillas",
+                                "Puede haber 2 o 3 unidades"
+                            ],
+        "usos":  [
+                     "Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada y exhibirlos de forma higienica.",
+                     "Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales."
+                 ]
+    },
+    {
+        "cat":  "Refrigeracion",
+        "nombre":  "Exhibidora de vidrio 1 puerta negra",
+        "ref":  "REF PITCOLL-30",
+        "precio":  "$1.600.000",
+        "caracteristicas":  [
+                                "1 puerta de vidrio, marco negro",
+                                "Interior blanco iluminado, sobre base con ruedas",
+                                "En foto con letrero CARNES"
+                            ],
+        "usos":  [
+                     "Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada y exhibirlos de forma higienica.",
+                     "Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales."
+                 ]
+    },
+    {
+        "cat":  "Refrigeracion",
+        "nombre":  "Nevera vertical 2 puertas True 1200 L",
+        "ref":  "REF PITCOLL-31",
+        "precio":  "$6.200.000",
+        "caracteristicas":  [
+                                "True americana importada",
+                                "Mas de 1.200 litros, refrigeracion",
+                                "Control digital de temperatura",
+                                "6 parrillas de acero totalmente nuevas",
+                                "Revisada, con garantia"
+                            ],
+        "usos":  [
+                     "Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada y exhibirlos de forma higienica.",
+                     "Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales."
+                 ]
+    },
+    {
+        "cat":  "Coccion",
+        "nombre":  "Estufa Imperial 6 fogones con horno",
+        "ref":  "REF PITCOLL-32",
+        "precio":  "$6.500.000",
+        "caracteristicas":  [
+                                "Imperial 100% americana, todo contramarcado",
+                                "6 fogones de alto rendimiento + horno",
+                                "Valvulas totalmente nuevas",
+                                "Horno con escaladero, recogedor de grasa y bandeja nueva con manija",
+                                "Se entrega full con garantia",
+                                "Precio negociable"
+                            ],
+        "usos":  [
+                     "Cocinar a gas o electricidad en parrillas, planchas y fogones de alto rendimiento para grandes volumenes.",
+                     "Restaurantes, parrilladas, fondas, comedores industriales y cocinas profesionales."
+                 ]
+    },
+    {
+        "cat":  "Refrigeracion",
+        "nombre":  "Bajo meson congelador Turbo Air TUF-28SD 1 puerta",
+        "ref":  "REF PITCOLL-33",
+        "precio":  "$2.600.000",
+        "caracteristicas":  [
+                                "Turbo Air, marca americana; placa: compresor coreano, componentes chinos y ensamblaje en China",
+                                "Modelo TUF-28SD, 115 V, 60 Hz, 4,4 A, refrigerante R-134a",
+                                "70 x 77 x 90 cm (ancho x fondo x alto)",
+                                "Congelacion, 1 puerta, tapa plana de acero inoxidable",
+                                "Revisado por tecnico con 35 años de experiencia, funcionando perfecto; con marcas normales de uso",
+                                "Precio minimo: $2.400.000"
+                            ],
+        "usos":  [
+                     "Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada, con tapa plana de acero inoxidable que sirve como superficie de trabajo.",
+                     "Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales."
+                 ]
+    },
+    {
+        "usos":  [
+                     "Conservar y exhibir ingredientes a temperatura controlada en una estación de sándwiches, con bandejas gastronóricas en la tapa superior",
+                     "Restaurantes, cafeterías, minimercados, tiendas de barrio, bares, panaderías y cocinas industriales"
+                 ],
+        "nombre":  "Barra de azafates americana True estacion de sandwiches",
+        "precio":  "$2.800.000",
+        "cat":  "Refrigeracion",
+        "caracteristicas":  [
+                                "Barra de azafates americana, marca True",
+                                "Medidas: 90 cm de alto x 77 cm de fondo x 70 cm de ancho",
+                                "Tapa abatible con bandejas gastronóricas para ingredientes",
+                                "Interior con parrilla y amplio espacio de refrigeración",
+                                "En perfectas condiciones, revisada y funcionando al 100 %",
+                                "Precio mínimo: $2.500.000"
+                            ],
+        "ref":  "REF PITCOLL-36"
+    }
+]

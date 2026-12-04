@@ -13,7 +13,8 @@
         "usos":  [
                      "Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada y exhibirlos de forma higienica.",
                      "Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales."
-                 ]
+                 ],
+        "condicion":  "Perfecto estado"
     },
     {
         "cat":  "Mesas",
@@ -29,7 +30,8 @@
         "usos":  [
                      "Superficie de trabajo en acero inoxidable para preparar, armar y cortar alimentos con higiene y durabilidad.",
                      "Cocinas industriales, restaurantes, panaderias, pastelerias, carnicerias y talleres de alimentos."
-                 ]
+                 ],
+        "condicion":  "Perfecto estado"
     },
     {
         "cat":  "Fritura",
@@ -43,7 +45,8 @@
         "usos":  [
                      "Freir alimentos a alta temperatura de forma continua y uniforme, con control de aceite y canastillas.",
                      "Restaurantes de comida rapida, pollerias, cafeterias, bares, pizzerias y cocinas industriales."
-                 ]
+                 ],
+        "condicion":  "Perfecto estado"
     },
     {
         "cat":  "Mesas",
@@ -58,7 +61,8 @@
         "usos":  [
                      "Superficie de trabajo en acero inoxidable para preparar, armar y cortar alimentos con higiene y durabilidad.",
                      "Cocinas industriales, restaurantes, panaderias, pastelerias, carnicerias y talleres de alimentos."
-                 ]
+                 ],
+        "condicion":  "Perfecto estado"
     },
     {
         "cat":  "Refrigeracion",
@@ -73,7 +77,8 @@
         "usos":  [
                      "Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada y exhibirlos de forma higienica.",
                      "Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales."
-                 ]
+                 ],
+        "condicion":  "Perfecto estado"
     },
     {
         "cat":  "Hornos",
@@ -89,7 +94,8 @@
         "usos":  [
                      "Cocinar, hornear y gratinar con calor controlado (conveccion, vapor o combinado) en produccion continua.",
                      "Panaderias, pastelerias, pizzerias, restaurantes, hoteles y cocinas industriales."
-                 ]
+                 ],
+        "condicion":  "Perfecto estado"
     },
     {
         "cat":  "Hornos",
@@ -104,7 +110,8 @@
         "usos":  [
                      "Cocinar, hornear y gratinar con calor controlado (conveccion, vapor o combinado) en produccion continua.",
                      "Panaderias, pastelerias, pizzerias, restaurantes, hoteles y cocinas industriales."
-                 ]
+                 ],
+        "condicion":  "Perfecto estado"
     },
     {
         "cat":  "Refrigeracion",
@@ -119,7 +126,8 @@
         "usos":  [
                      "Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada y exhibirlos de forma higienica.",
                      "Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales."
-                 ]
+                 ],
+        "condicion":  "Perfecto estado"
     },
     {
         "cat":  "Refrigeracion",
@@ -134,7 +142,8 @@
         "usos":  [
                      "Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada y exhibirlos de forma higienica.",
                      "Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales."
-                 ]
+                 ],
+        "condicion":  "Perfecto estado"
     },
     {
         "cat":  "Refrigeracion",
@@ -149,7 +158,8 @@
         "usos":  [
                      "Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada y exhibirlos de forma higienica.",
                      "Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales."
-                 ]
+                 ],
+        "condicion":  "Perfecto estado"
     },
     {
         "cat":  "Refrigeracion",
@@ -164,7 +174,8 @@
         "usos":  [
                      "Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada y exhibirlos de forma higienica.",
                      "Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales."
-                 ]
+                 ],
+        "condicion":  "Perfecto estado"
     },
     {
         "cat":  "Refrigeracion",
@@ -178,7 +189,8 @@
         "usos":  [
                      "Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada y exhibirlos de forma higienica.",
                      "Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales."
-                 ]
+                 ],
+        "condicion":  "Perfecto estado"
     },
     {
         "cat":  "Panaderia",
@@ -193,7 +205,8 @@
         "usos":  [
                      "Cortar y porcionar pan de forma uniforme con cuchillas afiladas para venta al detalle.",
                      "Panaderias, pastelerias, supermercados y tiendas de pan."
-                 ]
+                 ],
+        "condicion":  "Perfecto estado"
     },
     {
         "cat":  "Coccion",
@@ -207,7 +220,8 @@
         "usos":  [
                      "Cocinar a gas o electricidad en parrillas, planchas y fogones de alto rendimiento para grandes volumenes.",
                      "Restaurantes, parrilladas, fondas, comedores industriales y cocinas profesionales."
-                 ]
+                 ],
+        "condicion":  "Perfecto estado"
     },
     {
         "cat":  "Refrigeracion",
@@ -222,7 +236,8 @@
         "usos":  [
                      "Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada y exhibirlos de forma higienica.",
                      "Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales."
-                 ]
+                 ],
+        "condicion":  "Perfecto estado"
     },
     {
         "cat":  "Microondas",
@@ -236,7 +251,8 @@
         "usos":  [
                      "Calentar, descongelar y cocer rapidamente en cocinas de alto volumen.",
                      "Cocinas industriales, comedores, restaurantes, cafeterias y negocios de comida rapida."
-                 ]
+                 ],
+        "condicion":  "Perfecto estado"
     },
     {
         "cat":  "Refrigeracion",
@@ -251,7 +267,8 @@
         "usos":  [
                      "Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada y exhibirlos de forma higienica.",
                      "Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales."
-                 ]
+                 ],
+        "condicion":  "Perfecto estado"
     },
     {
         "cat":  "Coccion",
@@ -266,7 +283,8 @@
         "usos":  [
                      "Cocinar a gas o electricidad en parrillas, planchas y fogones de alto rendimiento para grandes volumenes.",
                      "Restaurantes, parrilladas, fondas, comedores industriales y cocinas profesionales."
-                 ]
+                 ],
+        "condicion":  "Perfecto estado"
     },
     {
         "cat":  "Refrigeracion",
@@ -281,7 +299,8 @@
         "usos":  [
                      "Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada y exhibirlos de forma higienica.",
                      "Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales."
-                 ]
+                 ],
+        "condicion":  "Perfecto estado"
     },
     {
         "cat":  "Fritura",
@@ -296,7 +315,8 @@
         "usos":  [
                      "Freir alimentos a alta temperatura de forma continua y uniforme, con control de aceite y canastillas.",
                      "Restaurantes de comida rapida, pollerias, cafeterias, bares, pizzerias y cocinas industriales."
-                 ]
+                 ],
+        "condicion":  "Perfecto estado"
     },
     {
         "cat":  "Fritura",
@@ -311,7 +331,8 @@
         "usos":  [
                      "Freir alimentos a alta temperatura de forma continua y uniforme, con control de aceite y canastillas.",
                      "Restaurantes de comida rapida, pollerias, cafeterias, bares, pizzerias y cocinas industriales."
-                 ]
+                 ],
+        "condicion":  "Perfecto estado"
     },
     {
         "cat":  "Hornos",
@@ -326,7 +347,8 @@
         "usos":  [
                      "Cocinar, hornear y gratinar con calor controlado (conveccion, vapor o combinado) en produccion continua.",
                      "Panaderias, pastelerias, pizzerias, restaurantes, hoteles y cocinas industriales."
-                 ]
+                 ],
+        "condicion":  "Perfecto estado"
     },
     {
         "cat":  "Coccion",
@@ -341,7 +363,8 @@
         "usos":  [
                      "Cocinar a gas o electricidad en parrillas, planchas y fogones de alto rendimiento para grandes volumenes.",
                      "Restaurantes, parrilladas, fondas, comedores industriales y cocinas profesionales."
-                 ]
+                 ],
+        "condicion":  "Perfecto estado"
     },
     {
         "cat":  "Coccion",
@@ -356,7 +379,8 @@
         "usos":  [
                      "Cocinar a gas o electricidad en parrillas, planchas y fogones de alto rendimiento para grandes volumenes.",
                      "Restaurantes, parrilladas, fondas, comedores industriales y cocinas profesionales."
-                 ]
+                 ],
+        "condicion":  "Perfecto estado"
     },
     {
         "cat":  "Refrigeracion",
@@ -371,7 +395,8 @@
         "usos":  [
                      "Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada y exhibirlos de forma higienica.",
                      "Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales."
-                 ]
+                 ],
+        "condicion":  "Perfecto estado"
     },
     {
         "cat":  "Coccion",
@@ -386,7 +411,8 @@
         "usos":  [
                      "Cocinar a gas o electricidad en parrillas, planchas y fogones de alto rendimiento para grandes volumenes.",
                      "Restaurantes, parrilladas, fondas, comedores industriales y cocinas profesionales."
-                 ]
+                 ],
+        "condicion":  "Perfecto estado"
     },
     {
         "cat":  "Refrigeracion",
@@ -401,7 +427,8 @@
         "usos":  [
                      "Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada y exhibirlos de forma higienica.",
                      "Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales."
-                 ]
+                 ],
+        "condicion":  "Perfecto estado"
     },
     {
         "cat":  "Hornos",
@@ -418,7 +445,8 @@
         "usos":  [
                      "Cocinar, hornear y gratinar con calor controlado (conveccion, vapor o combinado) en produccion continua.",
                      "Panaderias, pastelerias, pizzerias, restaurantes, hoteles y cocinas industriales."
-                 ]
+                 ],
+        "condicion":  "Perfecto estado"
     },
     {
         "cat":  "Refrigeracion",
@@ -433,7 +461,8 @@
         "usos":  [
                      "Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada y exhibirlos de forma higienica.",
                      "Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales."
-                 ]
+                 ],
+        "condicion":  "Perfecto estado"
     },
     {
         "cat":  "Refrigeracion",
@@ -448,7 +477,8 @@
         "usos":  [
                      "Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada y exhibirlos de forma higienica.",
                      "Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales."
-                 ]
+                 ],
+        "condicion":  "Perfecto estado"
     },
     {
         "cat":  "Refrigeracion",
@@ -465,7 +495,8 @@
         "usos":  [
                      "Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada y exhibirlos de forma higienica.",
                      "Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales."
-                 ]
+                 ],
+        "condicion":  "Perfecto estado"
     },
     {
         "cat":  "Coccion",
@@ -483,7 +514,8 @@
         "usos":  [
                      "Cocinar a gas o electricidad en parrillas, planchas y fogones de alto rendimiento para grandes volumenes.",
                      "Restaurantes, parrilladas, fondas, comedores industriales y cocinas profesionales."
-                 ]
+                 ],
+        "condicion":  "Perfecto estado"
     },
     {
         "cat":  "Refrigeracion",
@@ -501,7 +533,8 @@
         "usos":  [
                      "Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada, con tapa plana de acero inoxidable que sirve como superficie de trabajo.",
                      "Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales."
-                 ]
+                 ],
+        "condicion":  "Perfecto estado"
     },
     {
         "usos":  [
@@ -519,6 +552,7 @@
                                 "En perfectas condiciones, revisada y funcionando al 100 %",
                                 "Precio mínimo: $2.500.000"
                             ],
-        "ref":  "REF PITCOLL-36"
+        "ref":  "REF PITCOLL-36",
+        "condicion":  "Perfecto estado"
     }
 ]

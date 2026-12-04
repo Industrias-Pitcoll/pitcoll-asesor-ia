@@ -154,13 +154,14 @@ const server = http.createServer(async (req, res) => {
       const c = CHATS[sid];
       if (!c || !c.messages.length) return json(res, 200, { titulo:'' });
       const texto = c.messages.slice(0,6).map(m=>m.text).join(' | ').slice(0,900);
+      const foco = c.maquina ? '\n\nLa conversacion fue sobre esta maquina: '+c.maquina+'. Incluye su nombre en el titulo.' : '';
       let titulo = '';
       try {
-        const payload = { contents:[{role:'user',parts:[{text:'Dale un titulo breve (max 7 palabras, sin comillas) a esta conversacion de ventas de maquinas industriales. Responde SOLO el titulo.\n\n'+texto}]}], generationConfig:{temperature:0.2,maxOutputTokens:30} };
+        const payload = { contents:[{role:'user',parts:[{text:'Dale un titulo breve (max 7 palabras, sin comillas) a esta conversacion de ventas de maquinas industriales. Responde SOLO el titulo.'+foco+'\n\n'+texto}]}], generationConfig:{temperature:0.2,maxOutputTokens:30} };
         const j = await fetch(API_URL, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) }).then(r=>r.json());
         titulo = (j.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('')||'').trim().replace(/^["']|["']$/g,'').replace(/\n/g,' ').slice(0,70);
       } catch (e) {}
-      if (!titulo) titulo = (c.messages[0].text||'Sesión').slice(0,60);
+      if (!titulo) titulo = (c.maquina ? c.maquina : (c.messages[0].text||'Sesión')).slice(0,60);
       c.titulo = titulo; c.updated = new Date().toISOString(); guardar();
       return json(res, 200, { titulo });
     } catch (e) { return json(res, 200, { titulo:'' }); }

@@ -217,19 +217,9 @@ const server = http.createServer(async (req, res) => {
         contents,
         generationConfig:{ temperature:0.4, maxOutputTokens:600 }
       };
-      const llamar = p => fetch(API_URL, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(p) }).then(r=>r.json());
-
-      // Primero intenta con busqueda web; si el modelo no la soporta, cae sin ella.
-      let j = await llamar({ ...base, tools:[{ google_search:{} }] });
-      let usoWeb = !!j.candidates?.[0]?.groundingMetadata;
-      if (j.error) { j = await llamar(base); usoWeb = false; }
-      let texto = j.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('') ||
-                  j.error?.message || 'No pude responder en este momento. Intente de nuevo.';
-      if (usoWeb) {
-        const urls = [...new Set((j.candidates[0].groundingMetadata.groundingChunks||[])
-          .map(c=>c.web?.uri).filter(Boolean))].slice(0,3);
-        if (urls.length) texto += '\n\nFuentes: ' + urls.join(' | ');
-      }
+      const j = await fetch(API_URL, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(base) }).then(r=>r.json());
+      const texto = j.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('') ||
+                    j.error?.message || 'No pude responder en este momento. Intente de nuevo.';
 
       if (sid) {
         const c = CHATS[sid];
@@ -238,7 +228,7 @@ const server = http.createServer(async (req, res) => {
         c.updated = new Date().toISOString();
         guardar();
       }
-      return json(res, 200, { answer:texto, sessionId:sid, web:usoWeb || !!webCtx });
+      return json(res, 200, { answer:texto, sessionId:sid, web:!!webCtx });
     } catch (e) {
       return json(res, 500, { error:String(e.message||e) });
     }

@@ -215,7 +215,7 @@ const server = http.createServer(async (req, res) => {
       const base = {
         system_instruction:{ parts:[{text:systemActual}] },
         contents,
-        generationConfig:{ temperature:0.4, maxOutputTokens:600 }
+        generationConfig:{ temperature:0.2, maxOutputTokens:300 }
       };
       const j = await fetch(API_URL, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(base) }).then(r=>r.json());
       const texto = j.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('') ||

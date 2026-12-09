@@ -10,10 +10,12 @@ const KEY = process.env.GEMINI_API_KEY || '';
 const MODEL = 'gemini-3.5-flash-lite';
 const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${KEY}`;
 const STORE = path.join(__dirname, 'chats.json');
+const VIS_STORE = path.join(__dirname, 'visitas.json');
 
 // Archivo persistente en un repo privado de GitHub (Render Free tiene filesystem efimero).
 const GH_TOKEN = process.env.GITHUB_TOKEN || '';
 const GH_API = 'https://api.github.com/repos/Leo457-pro/pitcoll-chats/contents/chats.json';
+const GH_VIS_API = 'https://api.github.com/repos/Leo457-pro/pitcoll-chats/contents/visitas.json';
 const GH_HEADERS = { 'Authorization': 'Bearer ' + GH_TOKEN, 'Content-Type': 'application/json', 'User-Agent': 'pitcoll-asesor-ia' };
 
 let MAQUINAS = [];
@@ -39,6 +41,49 @@ async function cargarRemoto() {
       if (data && typeof data === 'object') { CHATS = data; console.log('Chats remotos cargados: ' + Object.keys(CHATS).length); }
     }
   } catch (e) { console.error('Error cargando chats remotos:', e.message); }
+}
+
+// Registro de visitas al portafolio (IP hasheada + IP enmascarada, eventos y fecha).
+let VISITAS = [];
+try { VISITAS = JSON.parse(fs.readFileSync(VIS_STORE, 'utf8')); }
+catch (e) { VISITAS = []; }
+let visSha = null;
+let timerVis = null, sincronizandoVis = false;
+async function cargarVisitas() {
+  if (!GH_TOKEN) return;
+  try {
+    const r = await fetch(GH_VIS_API, { headers: GH_HEADERS });
+    if (r.ok) {
+      const j = await r.json();
+      visSha = j.sha;
+      const data = JSON.parse(Buffer.from(j.content, 'base64').toString('utf8'));
+      if (Array.isArray(data)) { VISITAS = data; console.log('Visitas remotas cargadas: ' + VISITAS.length); }
+    }
+  } catch (e) { console.error('Error cargando visitas:', e.message); }
+}
+async function sincronizarVisitas() {
+  if (!GH_TOKEN || sincronizandoVis) return;
+  sincronizandoVis = true;
+  try {
+    const r = await fetch(GH_VIS_API, { headers: GH_HEADERS });
+    if (r.ok) visSha = (await r.json()).sha;
+    const payload = { message: 'archivar visitas ' + new Date().toISOString(), content: Buffer.from(JSON.stringify(VISITAS)).toString('base64') };
+    if (visSha) payload.sha = visSha;
+    const w = await fetch(GH_VIS_API, { method:'PUT', headers: GH_HEADERS, body: JSON.stringify(payload) });
+    if (!w.ok) console.error('Error archivando visitas:', w.status);
+  } catch (e) { console.error('Error archivando visitas:', e.message); }
+  sincronizandoVis = false;
+}
+function guardarVisitas() {
+  try { fs.writeFileSync(VIS_STORE, JSON.stringify(VISITAS)); } catch (e) {}
+  if (GH_TOKEN) { clearTimeout(timerVis); timerVis = setTimeout(sincronizarVisitas, 1200); }
+}
+function ipDe(req) {
+  const raw = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.socket.remoteAddress || '';
+  const hash = crypto.createHash('sha256').update(raw + '|pitcoll-visitas-2026').digest('hex').slice(0,16);
+  const p = raw.split('.');
+  const masked = p.length === 4 ? p[0] + '.' + p[1] + '.xx.xx' : String(raw).slice(0,6) + '…';
+  return { hash, masked };
 }
 
 let timerSync = null;
@@ -115,9 +160,28 @@ const server = http.createServer(async (req, res) => {
   cors(res);
   if (req.method === 'OPTIONS') { res.writeHead(204); return res.end(); }
 
+  // Registro de eventos del portafolio (entrada, fichas, cotizacion, factura, WhatsApp)
+  if (req.method === 'POST' && req.url === '/track') {
+    try {
+      const d = JSON.parse(await body(req) || '{}');
+      const ip = ipDe(req);
+      VISITAS.push({
+        ip: ip.hash, masked: ip.masked,
+        event: String(d.event||'').slice(0,40),
+        detail: String(d.detail||'').slice(0,160),
+        sid: String(d.sid||'').slice(0,40),
+        ts: new Date().toISOString(),
+        ua: String(req.headers['user-agent']||'').slice(0,120)
+      });
+      if (VISITAS.length > 5000) VISITAS = VISITAS.slice(-5000);
+      guardarVisitas();
+      return json(res, 200, { ok:true });
+    } catch (e) { return json(res, 200, { ok:false }); }
+  }
+
   // Health + logo
   if (req.method === 'GET' && req.url === '/') {
-    return json(res, 200, { ok:true, servicio:'PITCOLL Asesor IA', maquinas:MAQUINAS.length, sesiones:Object.keys(CHATS).length });
+    return json(res, 200, { ok:true, servicio:'PITCOLL Asesor IA', maquinas:MAQUINAS.length, sesiones:Object.keys(CHATS).length, visitas:VISITAS.length, tracking:true });
   }
   if (req.method === 'GET' && req.url === '/logo') {
     const logo = fs.readFileSync(path.join(__dirname, 'logo-pitcoll.svg'));
@@ -239,5 +303,6 @@ const server = http.createServer(async (req, res) => {
 
 (async () => {
   await cargarRemoto();
+  await cargarVisitas();
   server.listen(PORT, () => console.log('PITCOLL Asesor IA (con memoria) puerto '+PORT+' maquinas='+MAQUINAS.length+' sesiones='+Object.keys(CHATS).length));
 })();

@@ -160,6 +160,28 @@ const server = http.createServer(async (req, res) => {
   cors(res);
   if (req.method === 'OPTIONS') { res.writeHead(204); return res.end(); }
 
+  // Encuesta personalizada por maquina, para el WhatsApp del jefe.
+  // Solo GENERA preguntas: no confirma datos ni inventa especificaciones.
+  if (req.method === 'POST' && req.url === '/encuesta') {
+    try {
+      const d = JSON.parse(await body(req) || '{}');
+      const maquina = String(d.maquina||'').slice(0,300);
+      const ref = String(d.ref||'').slice(0,60);
+      const datos = String(d.datos||'').slice(0,1200);
+      const minimo = String(d.minimo||'').slice(0,40);
+      if (!maquina) return json(res, 400, { error:'Falta maquina' });
+      if (!KEY) return json(res, 500, { error:'API key no configurada' });
+      const instruccion = 'Eres un asistente interno de PITCOLL. Generas SOLO preguntas breves en espanol, sin emojis y sin responderlas. El vendedor se las hace al dueño por WhatsApp antes de compartir una maquina, porque ese telefono solo se usa para preguntar. Nunca afirmes datos: pregunta. No menciones "Lo Ru".';
+      const texto = 'Maquina: '+maquina+'\nCodigo: '+ref+'\nCaracteristicas del catalogo: '+(datos||'(sin datos)')+(minimo?'\nPrecio minimo interno: '+minimo:'')+'\n\nGenera exactamente 6 preguntas cortas, una por linea, sin numeros, sin respuestas y sin texto introductorio. Deben cubrir: cambios o reparaciones realizadas, garantia (si la tiene y que cubre), precio minimo autorizado, una especificacion tecnica dudosa o faltante segun esta maquina, disponibilidad de unidades, y entrega/accesorios. Adapta cada pregunta a esta maquina concreta: no uses preguntas genericas repetidas para maquinas distintas.';
+      const payload = { system_instruction:{ parts:[{text:instruccion}] }, contents:[{role:'user',parts:[{text:texto}]}], generationConfig:{ temperature:0.3, maxOutputTokens:240 } };
+      const j = await fetch(API_URL, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) }).then(r=>r.json());
+      const salida = j.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('') || '';
+      let preguntas = salida.split('\n').map(x=>x.replace(/^\s*(?:\d+[.)-]|[-•])\s*/,'').replace(/[*_]/g,'').trim()).filter(x=>x.includes('?')).slice(0,6);
+      if (!preguntas.length) preguntas = ['¿Qué cambios o reparaciones se le hicieron?', '¿Tiene garantía y qué cubre?', '¿Cuál es el precio mínimo autorizado?'];
+      return json(res, 200, { preguntas });
+    } catch (e) { return json(res, 200, { preguntas:[] }); }
+  }
+
   // Registro de eventos del portafolio (entrada, fichas, cotizacion, factura, WhatsApp)
   if (req.method === 'POST' && req.url === '/track') {
     try {

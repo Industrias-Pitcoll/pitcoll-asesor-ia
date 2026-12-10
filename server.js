@@ -160,6 +160,23 @@ const server = http.createServer(async (req, res) => {
   cors(res);
   if (req.method === 'OPTIONS') { res.writeHead(204); return res.end(); }
 
+  // Monitor no interactivo: diagnostica el estado del front y devuelve acciones permitidas.
+  if (req.method === 'POST' && req.url === '/diag') {
+    try {
+      const d = JSON.parse(await body(req) || '{}');
+      const snap = JSON.stringify(d).slice(0,1500);
+      const permitidas = ['checkbox_ancho','cerrar_modales','rellenar_preguntas','recargar','nada'];
+      const instruccion = 'Eres un monitor interno de PITCOLL, no interactivo. Recibes un diagnostico del portafolio en JSON. Devuelve SOLO un JSON con la clave "acciones" y un array de codigos permitidos: checkbox_ancho (casillas estiradas), cerrar_modales (ventanas solapadas), rellenar_preguntas (menos de 2 preguntas), recargar (faltan elementos o errores JS), nada (todo bien). Elige el minimo necesario. Sin texto adicional.';
+      const payload = { system_instruction:{ parts:[{text:instruccion}] }, contents:[{role:'user',parts:[{text:snap}]}], generationConfig:{ temperature:0, maxOutputTokens:80 } };
+      const j = await fetch(API_URL, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) }).then(r=>r.json());
+      const texto = j.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('') || '';
+      let acciones=[];
+      try { const o=JSON.parse(texto.replace(/```json|```/g,'').trim()); acciones=(o.acciones||[]).filter(x=>permitidas.includes(x)); } catch(e) {}
+      if (!acciones.length) acciones = ['nada'];
+      return json(res, 200, { acciones });
+    } catch (e) { return json(res, 200, { acciones:['nada'] }); }
+  }
+
   // Encuesta personalizada por maquina, para el WhatsApp del jefe.
   // Solo GENERA preguntas: no confirma datos ni inventa especificaciones.
   if (req.method === 'POST' && req.url === '/encuesta') {
@@ -172,12 +189,11 @@ const server = http.createServer(async (req, res) => {
       if (!maquina) return json(res, 400, { error:'Falta maquina' });
       if (!KEY) return json(res, 500, { error:'API key no configurada' });
       const instruccion = 'Eres un asistente interno de PITCOLL. Generas SOLO preguntas breves en espanol, sin emojis y sin responderlas. El vendedor se las hace al dueño por WhatsApp antes de compartir una maquina, porque ese telefono solo se usa para preguntar. Nunca afirmes datos: pregunta. No menciones "Lo Ru".';
-      const texto = 'Maquina: '+maquina+'\nCodigo: '+ref+'\nCaracteristicas del catalogo: '+(datos||'(sin datos)')+(minimo?'\nPrecio minimo interno: '+minimo:'')+'\n\nGenera exactamente 6 preguntas cortas, una por linea, sin numeros, sin respuestas y sin texto introductorio. Deben cubrir: cambios o reparaciones realizadas, garantia (si la tiene y que cubre), precio minimo autorizado, una especificacion tecnica dudosa o faltante segun esta maquina, disponibilidad de unidades, y entrega/accesorios. Adapta cada pregunta a esta maquina concreta: no uses preguntas genericas repetidas para maquinas distintas.';
+      const texto = 'Maquina: '+maquina+'\nCodigo: '+ref+'\nCaracteristicas del catalogo: '+(datos||'(sin datos)')+(minimo?'\nPrecio minimo interno: '+minimo:'')+'\n\nGenera exactamente 6 preguntas cortas y concretas, una por linea, sin numeros, sin respuestas y sin texto introductorio. Cada pregunta debe sonar a una consulta real que el dueño puede responder con un dato verificable. Cubre: 1) que cambios, reparaciones o piezas nuevas se le hicieron; 2) que cubre exactamente la garantia, por cuanto tiempo y quien responde; 3) cual es el precio minimo autorizado; 4) una especificacion tecnica concreta que falte o sea dudosa en esta maquina (voltaje, consumo, capacidad, medidas, estado de una pieza); 5) cuantas unidades hay disponibles y tiempo de entrega; 6) accesorios o instalacion incluidos. Nunca repitas la misma pregunta para maquinas distintas: usa el nombre, el codigo y las caracteristicas dadas. No pidas datos personales ni menciones contacto.';
       const payload = { system_instruction:{ parts:[{text:instruccion}] }, contents:[{role:'user',parts:[{text:texto}]}], generationConfig:{ temperature:0.3, maxOutputTokens:240 } };
       const j = await fetch(API_URL, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) }).then(r=>r.json());
       const salida = j.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('') || '';
       let preguntas = salida.split('\n').map(x=>x.replace(/^\s*(?:\d+[.)-]|[-•])\s*/,'').replace(/[*_]/g,'').trim()).filter(x=>x.includes('?')).slice(0,6);
-      if (!preguntas.length) preguntas = ['¿Qué cambios o reparaciones se le hicieron?', '¿Tiene garantía y qué cubre?', '¿Cuál es el precio mínimo autorizado?'];
       return json(res, 200, { preguntas });
     } catch (e) { return json(res, 200, { preguntas:[] }); }
   }
